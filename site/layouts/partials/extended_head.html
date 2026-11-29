@@ -3,5 +3,12 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 {{ end }}
 
+{{ if eq .Type "compare" }}
+  {{ with resources.Get "compare.css" }}
+    {{ $compare := . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $compare.RelPermalink }}">
+  {{ end }}
+{{ end }}
+
 <meta name="theme-color" content="#1a170f">
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>

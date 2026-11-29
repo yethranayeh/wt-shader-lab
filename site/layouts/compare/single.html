@@ -1,0 +1,124 @@
+{{ define "main" }}
+  {{ $looks := slice }}
+  {{ range .Site.RegularPages }}
+    {{ if and (eq .Section "looks") .Params.poster .Params.poster_scrolled }}
+      {{ $looks = $looks | append . }}
+    {{ end }}
+  {{ end }}
+  {{ $looks = sort $looks "Weight" }}
+
+  {{ $defaultA := index $looks 0 }}
+  {{ $defaultB := index $looks (sub (len $looks) 1) }}
+  {{ range $looks }}
+    {{ if eq .Title "clarity" }}{{ $defaultA = . }}{{ end }}
+    {{ if eq .Title "balatro" }}{{ $defaultB = . }}{{ end }}
+  {{ end }}
+
+  <article class="post compare-page">
+    <h1 class="post-title">
+      <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+    </h1>
+
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+
+    <noscript>
+      <p>The picker and divider need JavaScript. Every capture is in the
+        <a href="{{ "/gallery/" | relURL }}">gallery</a>.</p>
+    </noscript>
+
+    <section class="cmp-bar" aria-label="Comparison pair">
+      <div class="cmp-selector">
+        <div class="cmp-pair">
+          <div class="cmp-slot">
+            <span class="cmp-key">A</span>
+            <button class="cmp-trigger" id="cmp-trigger-a" type="button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="cmp-shelf"
+              aria-label="A: {{ $defaultA.Title }}" data-name="{{ $defaultA.Title }}">
+              <img class="cmp-thumb" src="{{ replace $defaultA.Params.poster "w_1600" "w_300" }}" alt="">
+              <span class="cmp-name">{{ $defaultA.Title }}</span>
+              <span class="cmp-chevron">▾</span>
+            </button>
+          </div>
+
+          <button class="cmp-swap" id="cmp-swap" type="button" aria-label="Swap A and B">⇄</button>
+
+          <div class="cmp-slot">
+            <span class="cmp-key">B</span>
+            <button class="cmp-trigger" id="cmp-trigger-b" type="button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="cmp-shelf"
+              aria-label="B: {{ $defaultB.Title }}" data-name="{{ $defaultB.Title }}">
+              <img class="cmp-thumb" src="{{ replace $defaultB.Params.poster "w_1600" "w_300" }}" alt="">
+              <span class="cmp-name">{{ $defaultB.Title }}</span>
+              <span class="cmp-chevron">▾</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmp-segmented" role="group" aria-label="Scroll position">
+        <button type="button" data-scroll="top" data-active aria-pressed="true">Top</button>
+        <button type="button" data-scroll="scrolled" aria-pressed="false">Scrolled</button>
+      </div>
+
+      <div class="cmp-shelf" id="cmp-shelf" role="dialog" aria-label="Choose a look" hidden>
+        <span class="cmp-caret" aria-hidden="true"></span>
+        <div class="cmp-shelf-head">
+          <span class="cmp-target">
+            <span class="cmp-label">editing</span>
+            <span class="cmp-chip" id="cmp-chip">A</span>
+            <span class="cmp-target-name" id="cmp-target-name">{{ $defaultA.Title }}</span>
+          </span>
+          <button class="cmp-close" id="cmp-close" type="button">Close</button>
+        </div>
+        <div class="cmp-grid">
+          {{ range $looks }}
+            <button class="cmp-card" type="button"
+              data-name="{{ .Title }}"
+              data-top="{{ .Params.poster }}"
+              data-scrolled="{{ .Params.poster_scrolled }}"
+              aria-label="{{ .Title }}">
+              <img src="{{ replace .Params.poster "w_1600" "w_400" }}" alt="" loading="lazy">
+              <span>{{ .Title }}</span>
+            </button>
+          {{ end }}
+        </div>
+        <div class="cmp-foot">
+          <span class="cmp-count">{{ len $looks }} looks</span>
+          <span class="cmp-more" id="cmp-more" hidden>Scroll for more</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-stage" aria-label="Comparison">
+      <div class="cmp-compare">
+        <div class="cmp-legend">
+          <span><b>A</b> <span id="cmp-legend-a">{{ $defaultA.Title }}</span></span>
+          <span class="cmp-hint">Drag the divider</span>
+          <span class="cmp-legend-b"><b>B</b> <span id="cmp-legend-b">{{ $defaultB.Title }}</span></span>
+        </div>
+
+        <div class="cmp-frame" id="cmp-frame" style="--wipe:50%">
+          <img class="cmp-layer" id="cmp-layer-a" src="{{ $defaultA.Params.poster }}" alt="{{ $defaultA.Title }}, A">
+          <div class="cmp-wipe">
+            <img class="cmp-layer" id="cmp-layer-b" src="{{ $defaultB.Params.poster }}" alt="{{ $defaultB.Title }}, B">
+          </div>
+          <div class="cmp-wipe-line"><span class="cmp-wipe-handle"></span></div>
+        </div>
+
+        <div class="cmp-range-bar">
+          <span>Divider</span>
+          <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50"
+            aria-label="Wipe divider position">
+          <output id="cmp-range-out" for="cmp-range">50%</output>
+        </div>
+      </div>
+    </section>
+
+    {{ with resources.Get "compare.js" }}
+      {{ $script := . | minify | fingerprint }}
+      <script src="{{ $script.RelPermalink }}" defer></script>
+    {{ end }}
+  </article>
+{{ end }}
