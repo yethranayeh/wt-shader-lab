@@ -20,7 +20,21 @@
       <source src="{{ $video }}" type="video/mp4">
     </video>
   {{ else if $poster }}
-    <img class="look-video" src="{{ $poster }}" alt="{{ .Params.summary }}" loading="lazy">
+    <figure class="look-figure">
+      <img class="look-still" src="{{ $poster }}" alt="{{ .Params.summary }}" loading="lazy">
+      {{ with .Params.media_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
+
+  {{ with .Params.poster_scrolled }}
+    {{ $scrolled := . }}
+    {{ if not (or (hasPrefix . "http") (hasPrefix . "//")) }}
+      {{ $scrolled = . | relURL }}
+    {{ end }}
+    <figure class="look-figure">
+      <img class="look-still" src="{{ $scrolled }}" alt="{{ $.Params.summary }}" loading="lazy">
+      {{ with $.Params.media_caption_scrolled }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
   {{ end }}
 
   <div class="post-content">
