@@ -1,15 +1,38 @@
 # Attribution
 
-This project is licensed MIT (see [LICENSE](LICENSE)). It builds on the following work.
+Most of this project is MIT (see [LICENSE](LICENSE)). `shaders/ambient-field.hlsl`
+and `shaders/balatro.hlsl` are CC BY-NC-SA 3.0; the section below records the
+derivation. Both licence texts are in [LICENSES/](LICENSES).
+
+## Balatro Background Shaders — xxidbr9, after localthunk
+
+- Shader: "Balatro Background Shaders"
+- Source: https://www.shadertoy.com/view/XXtBRr
+- Author on Shadertoy: xxidbr9
+- Original effect: localthunk / Playstack (https://www.playbalatro.com)
+- Licence: CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/)
+
+`shaders/ambient-field.hlsl` and `shaders/balatro.hlsl` derive from this work.
+The polar spin, the five-iteration `sin`/`cos` domain warp, the three-band
+construction, and the constants `5.1123314`, `0.353`, `0.131121`, `0.113`,
+`0.711`, `0.3` and the contrast term `0.25 * CONTRAST + 0.5 * SPIN_AMOUNT + 1.2`
+come from the Shadertoy shader. The block quantisation, the palettes, the luma
+mask, the content-displacement lens and the Windows Terminal interface are added
+here.
+
+These two files are not covered by the MIT grant. CC BY-NC-SA 3.0 requires
+attribution, forbids commercial use, and requires adaptations to carry the same
+licence. The other 22 shaders remain MIT.
 
 ## windows-terminal-shaders — Hans Koch (Hammster)
 
 - Repository: https://github.com/Hammster/windows-terminal-shaders
 - License: CC0 1.0 Universal (public domain dedication)
 
-The film-grain noise curve, its lookup constants, and the blur tap weights used in
-`shaders/grain.hlsl`, `shaders/neon.hlsl` and `shaders/house.hlsl` are taken from
-`crt.hlsl` in that repository.
+The film-grain noise curve and its lookup constants are used in
+`shaders/grain.hlsl`, `shaders/house.hlsl` and `shaders/paused-tape.hlsl`. The
+blur tap weights are used in `shaders/neon.hlsl`, `shaders/house.hlsl` and
+`shaders/scanlight.hlsl`.
 
 `shaders/pipboy.hlsl` is a copy of the same `crt.hlsl` with its tuning constants changed,
 so the derivation is direct and deliberate. Two lines differ for reasons that are not
