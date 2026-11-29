@@ -39,3 +39,162 @@
 - src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1794757808/neon-test-signal-loss_xqtdfz.png
   caption: the same pattern under signal-loss
   group: Test pattern
+
+
+# Recordings of the new looks.
+- src: https://res.cloudinary.com/drwbqceye/video/upload/so_5,w_1200,q_auto/v1795943306/balatro_bwdfqd.jpg
+  video: https://res.cloudinary.com/drwbqceye/video/upload/v1795943306/balatro_bwdfqd.mp4
+  caption: balatro, on the test card
+  group: Recording
+
+- src: https://res.cloudinary.com/drwbqceye/video/upload/so_2,w_1200,q_auto/v1795943311/dust-scratches_jytwxu.jpg
+  video: https://res.cloudinary.com/drwbqceye/video/upload/v1795943311/dust-scratches_jytwxu.mp4
+  caption: dust-scratches, on the test card
+  group: Recording
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/ambient-field-3_t1ylvw.png
+  caption: ambient-field, on the OpenCode splash
+  group: Single pane
+
+
+# The same pane, top and scrolled, under every new look. Each row of the
+# group is the same terminal content, so the difference is the shader.
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/clarity_z62afw.png
+  caption: clarity, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/bevel_zno2i5.png
+  caption: bevel, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943307/rimlight_lw9dxb.png
+  caption: rimlight, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943304/focus-peaking_ub1lzx.png
+  caption: focus-peaking, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/soft-focus_mwf1vd.png
+  caption: soft-focus, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943306/frost_ndzgd4.png
+  caption: frost, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943304/edge-frame_mm2bov.png
+  caption: edge-frame, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/downglow_ide9nk.png
+  caption: downglow, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943305/halation_hvzhgo.png
+  caption: halation, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943307/scanlight_djxdc1.png
+  caption: scanlight, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943306/ordered-dither_fxd7nj.png
+  caption: ordered-dither, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/standby_r0rlwq.png
+  caption: standby, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/cold-storage_wqkjwp.png
+  caption: cold-storage, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/tired-backlight_q2y4uy.png
+  caption: tired-backlight, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/paused-tape_swkevl.png
+  caption: paused-tape, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/ambient-field_hjxglq.png
+  caption: ambient-field, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/balatro_nhcdv4.png
+  caption: balatro, at the top of the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/video/upload/so_2,w_1200,q_auto/v1795943311/dust-scratches_jytwxu.jpg
+  caption: dust-scratches, on the test card
+  group: Look, top
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/clarity-2_jqsnvq.png
+  caption: clarity, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/bevel-2_khjthn.png
+  caption: bevel, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943306/rimlight-2_yv48ec.png
+  caption: rimlight, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943304/focus-peaking-2_pyr9ny.png
+  caption: focus-peaking, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943307/soft-focus-2_jqb9k0.png
+  caption: soft-focus, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943305/frost-2_ygh9ri.png
+  caption: frost, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943304/edge-frame-2_n1dcgk.png
+  caption: edge-frame, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/downglow-2_yeyzob.png
+  caption: downglow, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943305/halation-2_a5wz7y.png
+  caption: halation, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943307/scanlight-2_w1qbr4.png
+  caption: scanlight, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943306/ordered-dither-2_vq2tpz.png
+  caption: ordered-dither, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/standby-2_uxxe0p.png
+  caption: standby, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943303/cold-storage-2_zcpde1.png
+  caption: cold-storage, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943308/tired-backlight-2_aq5mx9.png
+  caption: tired-backlight, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943307/paused-tape-2_daplya.png
+  caption: paused-tape, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/ambient-field-2_mkgpvn.png
+  caption: ambient-field, scrolled to the token table
+  group: Look, scrolled
+
+- src: https://res.cloudinary.com/drwbqceye/image/upload/w_1200,f_auto,q_auto/v1795943302/balatro-2_xizpjw.png
+  caption: balatro, scrolled to the token table
+  group: Look, scrolled
