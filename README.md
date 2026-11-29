@@ -5,9 +5,9 @@ Pixel shaders for Windows Terminal that stay readable.
 [![Shaders](https://github.com/yethranayeh/wt-shader-lab/actions/workflows/shaders.yml/badge.svg)](https://github.com/yethranayeh/wt-shader-lab/actions/workflows/shaders.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Five looks, from barely-there to visibly damaged. All of them are single-pass
-post-processes over the terminal's rendered frame: they change light, not
-layout, and none of them move a glyph.
+Twenty-four looks, from barely-there to visibly damaged. All of them are
+single-pass post-processes over the terminal's rendered frame: they change light,
+not layout, and none of them move a glyph.
 
 | Shader | What it does | Cost |
 | --- | --- | --- |
@@ -16,8 +16,33 @@ layout, and none of them move a glyph.
 | [`house.hlsl`](shaders/house.hlsl) | `neon` + grain. The everyday one. | 36 samples/px |
 | [`signal-loss.hlsl`](shaders/signal-loss.hlsl) | Damaged-signal look for unfocused panes: torn bands, ghosting, bursts with RGB split. | 2 samples/px, 4 during a burst |
 | [`pipboy.hlsl`](shaders/pipboy.hlsl) | Fallout Pip-Boy CRT: green phosphor, scanlines, mild curve. A tuned copy of upstream `crt.hlsl`. | 36 samples/px |
+| [`clarity.hlsl`](shaders/clarity.hlsl) | Unsharp mask: source minus a four-tap box blur. No colour shift. | 5 samples/px |
+| [`bevel.hlsl`](shaders/bevel.hlsl) | Diagonal light and shade on glyph edges. Multiplicative, so black stays black. | 5 samples/px |
+| [`rimlight.hlsl`](shaders/rimlight.hlsl) | Neutral Sobel lift on glyph edges. | 9 samples/px |
+| [`focus-peaking.hlsl`](shaders/focus-peaking.hlsl) | Pale cyan accent on the sharpest edges. | 9 samples/px |
+| [`soft-focus.hlsl`](shaders/soft-focus.hlsl) | Quincunx blur and a dim for unfocused panes. | 5 samples/px |
+| [`frost.hlsl`](shaders/frost.hlsl) | Fog and a cold tint at the pane edges. | 1 sample/px |
+| [`edge-frame.hlsl`](shaders/edge-frame.hlsl) | A breathing border at the pane edges. | 1 sample/px |
+| [`downglow.hlsl`](shaders/downglow.hlsl) | Bright glyphs spill light downward only. | 9 samples/px |
+| [`halation.hlsl`](shaders/halation.hlsl) | Warm film halo around bright glyphs. | 17 samples/px |
+| [`scanlight.hlsl`](shaders/scanlight.hlsl) | `neon` glow plus a travelling band of extra glow. | 34 samples/px |
+| [`ordered-dither.hlsl`](shaders/ordered-dither.hlsl) | 4x4 Bayer dither in near-black pixels. | 1 sample/px |
+| [`standby.hlsl`](shaders/standby.hlsl) | E-ink: desaturate, hard contrast, dither. | 1 sample/px |
+| [`cold-storage.hlsl`](shaders/cold-storage.hlsl) | Archived pane: desaturated, dim, stale-sensor noise. | 1 sample/px |
+| [`tired-backlight.hlsl`](shaders/tired-backlight.hlsl) | Old panel: scanlines, sag and a refresh bar. | 1 sample/px |
+| [`paused-tape.hlsl`](shaders/paused-tape.hlsl) | Paused VHS: grain and one slow roll bar. | 1 sample/px |
+| [`dust-scratches.hlsl`](shaders/dust-scratches.hlsl) | Worn projector gate: weave, dust, scratches. | 1 sample/px |
+| [`ambient-drift.hlsl`](shaders/ambient-drift.hlsl) | A soft lamp drifts behind the pane. | 1 sample/px |
+| [`ambient-field.hlsl`](shaders/ambient-field.hlsl) | Liquid marble in the background, masked off glyphs. | 1 sample/px |
+| [`balatro.hlsl`](shaders/balatro.hlsl) | The pane as a liquid marble, with text as its light. | 1 sample/px |
 
 Cost is texture samples per pixel per frame.
+
+`ambient-field.hlsl` and `balatro.hlsl` are CC BY-NC-SA 3.0, not MIT. The other
+22 shaders are MIT. [NOTICE.md](NOTICE.md) records the derivation.
+
+Every shader has a page with its captures and its `#define` table at
+[aktasalper.com/wt-shader-lab](https://www.aktasalper.com/wt-shader-lab/).
 
 ## Install
 
@@ -229,7 +254,13 @@ scaling.
 
 ## License and attribution
 
-MIT — see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). The grain curve builds on
+MIT, except for `shaders/ambient-field.hlsl` and `shaders/balatro.hlsl`, which
+are CC BY-NC-SA 3.0. Those two may not be used commercially, and adaptations of
+them must carry the same licence. [LICENSE](LICENSE) carries the MIT text,
+[NOTICE.md](NOTICE.md) records the derivation, and [LICENSES/](LICENSES) holds
+both licence texts.
+
+The grain curve builds on
 [windows-terminal-shaders](https://github.com/Hammster/windows-terminal-shaders)
 by Hans Koch (CC0 1.0), and the shader contract on Microsoft's Windows Terminal
 pixel shader samples (MIT).
