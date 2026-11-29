@@ -3,7 +3,7 @@ title: Design notes
 description: The four decisions that make these shaders read the way they do.
 menu:
   main:
-    weight: 4
+    weight: 5
 ---
 
 Four decisions carry most of the look. Each is a line of shader code, and each

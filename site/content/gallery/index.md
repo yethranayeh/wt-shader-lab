@@ -3,7 +3,7 @@ title: Gallery
 description: Every still of these shaders running in Windows Terminal.
 menu:
   main:
-    weight: 2
+    weight: 3
 ---
 
 Stills from a Windows Terminal session. Each pairing is the same content under
