@@ -36,8 +36,10 @@ video {
   width: 100%;
   height: auto;
   margin: 0;
+  padding: 0;
   background: #000;
   border: 1px solid var(--code-border);
+  border-radius: 0;
 }
 
 .look-source {
