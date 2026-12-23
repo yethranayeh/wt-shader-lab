@@ -42,7 +42,7 @@ Cost is texture samples per pixel per frame.
 22 shaders are MIT. [NOTICE.md](NOTICE.md) records the derivation.
 
 Every shader has a page with its captures and its `#define` table at
-[aktasalper.com/wt-shader-lab](https://www.aktasalper.com/wt-shader-lab/).
+[yethranayeh.github.io/wt-shader-lab](https://yethranayeh.github.io/wt-shader-lab/).
 
 ## Install
 
